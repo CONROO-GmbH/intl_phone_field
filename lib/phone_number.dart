@@ -1,3 +1,6 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
+
 import 'countries.dart';
 
 class NumberTooLongException implements Exception {}
@@ -26,12 +29,16 @@ class PhoneNumber {
       Country country = getCountry(completeNumber);
       String number;
       if (completeNumber.startsWith('+')) {
-        number = completeNumber.substring(1 + country.dialCode.length + country.regionCode.length);
+        number = completeNumber
+            .substring(1 + country.dialCode.length + country.regionCode.length);
       } else {
-        number = completeNumber.substring(country.dialCode.length + country.regionCode.length);
+        number = completeNumber
+            .substring(country.dialCode.length + country.regionCode.length);
       }
       return PhoneNumber(
-          countryISOCode: country.code, countryCode: country.dialCode + country.regionCode, number: number);
+          countryISOCode: country.code,
+          countryCode: country.dialCode + country.regionCode,
+          number: number);
     } on InvalidCharactersException {
       rethrow;
       // ignore: unused_catch_clause
@@ -40,16 +47,15 @@ class PhoneNumber {
     }
   }
 
-  bool isValidNumber() {
+  Future<bool> isValidNumber() async {
     Country country = getCountry(completeNumber);
-    if (number.length < country.minLength) {
-      throw NumberTooShortException();
+    try {
+      await parse(completeNumber, region: country.code);
+      return true;
+    } on Exception catch (e) {
+      debugPrint(e.toString());
+      return false;
     }
-
-    if (number.length > country.maxLength) {
-      throw NumberTooLongException();
-    }
-    return true;
   }
 
   String get completeNumber {
@@ -68,12 +74,15 @@ class PhoneNumber {
     }
 
     if (phoneNumber.startsWith('+')) {
-      return countries
-          .firstWhere((country) => phoneNumber.substring(1).startsWith(country.dialCode + country.regionCode));
+      return countries.firstWhere((country) => phoneNumber
+          .substring(1)
+          .startsWith(country.dialCode + country.regionCode));
     }
-    return countries.firstWhere((country) => phoneNumber.startsWith(country.dialCode + country.regionCode));
+    return countries.firstWhere((country) =>
+        phoneNumber.startsWith(country.dialCode + country.regionCode));
   }
 
   @override
-  String toString() => 'PhoneNumber(countryISOCode: $countryISOCode, countryCode: $countryCode, number: $number)';
+  String toString() =>
+      'PhoneNumber(countryISOCode: $countryISOCode, countryCode: $countryCode, number: $number)';
 }

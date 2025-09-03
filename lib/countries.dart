@@ -1673,7 +1673,7 @@ const List<Country> countries = [
     flag: "🇭🇷",
     code: "HR",
     dialCode: "385",
-    minLength: 12,
+    minLength: 8,
     maxLength: 12,
   ),
   Country(
@@ -3289,7 +3289,7 @@ const List<Country> countries = [
     maxLength: 9,
   ),
   Country(
-    name: "Campione d'Italia",
+    name: "Italy",
     nameTranslations: {
       "sk": "Taliansko",
       "se": "Itália",
