@@ -6,12 +6,14 @@ void main() {
 }
 
 class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
+
   @override
-  _MyAppState createState() => _MyAppState();
+  MyAppState createState() => MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
-  GlobalKey<FormState> _formKey = GlobalKey();
+class MyAppState extends State<MyApp> {
+  final GlobalKey<FormState> _formKey = GlobalKey();
 
   FocusNode focusNode = FocusNode();
 
@@ -62,23 +64,22 @@ class _MyAppState extends State<MyApp> {
                     ),
                   ),
                   languageCode: "en",
-                  onChanged: (phone) {
-                    print(phone.completeNumber);
+                  onChanged: (phone) async {
+                    final isValid = await phone.isValidNumber();
+                    debugPrint('NUMBER VALID: $isValid');
                   },
-                  onCountryChanged: (country) {
-                    print('Country changed to: ' + country.name);
-                  },
+                  onCountryChanged: (country) {},
                 ),
                 SizedBox(
                   height: 10,
                 ),
                 MaterialButton(
-                  child: Text('Submit'),
                   color: Theme.of(context).primaryColor,
                   textColor: Colors.white,
                   onPressed: () {
                     _formKey.currentState?.validate();
                   },
+                  child: Text('Submit'),
                 ),
               ],
             ),
